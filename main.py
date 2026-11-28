@@ -1,18 +1,23 @@
-import cv2
+"""Entry point: run with ``python main.py``."""
 
-cap = cv2.VideoCapture(0)
+import sys
 
-while True:
-    success, frame = cap.read()
+from app import CameraError, GestureApp
 
-    if not success:
-        print("❌ Failed to access webcam")
-        break
 
-    cv2.imshow("Hand Gesture Controlled Computer", frame)
+def main():
+    try:
+        return GestureApp().run()
+    except CameraError as exc:
+        print(f"Error: {exc}")
+        return 1
+    except FileNotFoundError as exc:
+        print(f"Error: {exc}")
+        return 1
+    except Exception as exc:
+        print(f"Unexpected error: {type(exc).__name__}: {exc}")
+        return 1
 
-    if cv2.waitKey(1) & 0xFF == ord('q'):
-        break
 
-cap.release()
-cv2.destroyAllWindows()
+if __name__ == "__main__":
+    sys.exit(main())
