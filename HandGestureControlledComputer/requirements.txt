@@ -1,0 +1,8 @@
+# Direct dependencies only (tested versions from the venv312 environment).
+# Python 3.12
+mediapipe==0.10.21
+numpy==1.26.4
+# mediapipe 0.10.x already depends on opencv-contrib-python, which contains the
+# full OpenCV `cv2` module. List ONLY this one; do NOT also install opencv-python.
+opencv-contrib-python==4.11.0.86
+PyAutoGUI==0.9.54
